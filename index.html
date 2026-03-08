@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Ngày 8/3</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d79;
+            --bg-color: #fdf2f4;
+            --book-width: 340px;
+            --book-height: 500px;
+            --speed: 1.6s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            perspective: 2500px;
+        }
+
+        .book-container {
+            width: var(--book-width);
+            height: var(--book-height);
+            position: relative;
+            cursor: pointer;
+            transition: transform var(--speed) ease-in-out;
+            transform-style: preserve-3d;
+        }
+
+        .book-container.open { transform: translateX(50%); }
+
+        .cover-leaf {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            transform-style: preserve-3d;
+            transform-origin: left;
+            transition: transform var(--speed) cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        .book-container.open .cover-leaf { transform: rotateY(-180deg); }
+
+        /* ĐỊNH NGHĨA CHUNG CHO CẢ 2 MẶT TRONG CÓ VIỀN */
+        .page-with-border {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            background-image: url('vien.jpg'); /* CHÈN ẢNH VIỀN TẠI ĐÂY */
+            background-size: 100% 100%; /* Đảm bảo viền ôm khít trang */
+            background-repeat: no-repeat;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly; /* CÁCH ĐỀU CÁC PHẦN TỬ TRONG VIỀN */
+            box-sizing: border-box;
+            padding: 45px; /* Đẩy nội dung vào trong để không đè lên viền */
+        }
+
+        /* TRANG TRÁI */
+        .cover-inside {
+            transform: rotateY(180deg);
+            z-index: 1;
+            border-radius: 10px 2px 2px 10px;
+            backface-visibility: hidden;
+        }
+
+        /* TRANG PHẢI */
+        .inner-page {
+            z-index: 1;
+            border-radius: 2px 10px 10px 2px;
+            box-shadow: 5px 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .cover-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff4d79 0%, #ff85a2 100%);
+            z-index: 2;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: hidden;
+            border-radius: 2px 10px 10px 2px;
+        }
+
+        /* Căn chỉnh cụm media trang trái */
+        .music-btn {
+            width: 55px;
+            height: 55px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(255, 77, 121, 0.3);
+        }
+
+        .user-image {
+            width: 85%;
+            max-height: 200px;
+            object-fit: contain;
+        }
+
+        /* Chữ trang phải */
+        .text-3d { text-align: center; }
+        .text-3d h2 { font-size: 22px; color: var(--primary-pink); margin: 0 0 10px 0; }
+        .text-3d p { font-size: 14px; color: #555; line-height: 1.5; margin: 0; }
+
+        #dialog {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: var(--primary-pink);
+            font-weight: bold;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+        .hidden { display: none; }
+
+        /* RESPONSIVE: Mobile & Tablet */
+        @media (max-width: 768px) {
+            :root {
+                --book-width: 42vw; /* Tự động co giãn theo chiều rộng màn hình */
+                --book-height: 60vw;
+            }
+            
+            .cover-front span { font-size: 40px !important; }
+            .cover-front h2 { font-size: 16px; padding: 0 10px; text-align: center; }
+            
+            .inner-page > span { font-size: 40px !important; }
+            .text-3d h2 { font-size: 16px !important; }
+            .text-3d p { font-size: 11px !important; }
+            
+            .page-with-border { padding: 15px; }
+            .music-btn { width: 40px; height: 40px; font-size: 16px; }
+            .user-image { max-height: 100px; }
+            
+            #dialog { width: 200px; font-size: 13px; text-align: center; top: -45px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="book-container" id="book">
+        <div id="dialog">Nhấn để mở quà nhé! ✨</div>
+        
+        <div class="cover-leaf" onclick="toggleBook()">
+            <div class="cover-front">
+                <span style="font-size: 60px;">🎁</span>
+                <h2>Gửi Người Phụ Nữ Tuyệt Vời</h2>
+            </div>
+            
+            <div class="page-with-border cover-inside" onclick="event.stopPropagation()">
+                <div style="text-align: center;">
+                    <p style="font-size: 15px; color: var(--primary-pink); font-weight: bold; margin-bottom: 8px;">Giai điệu tặng bạn</p>
+                    <div class="music-btn" id="musicBtn" onclick="toggleMusic()">
+                        <span id="musicIcon">▶️</span>
+                    </div>
+                </div>
+                <img src="hoa.jpg" class="user-image" alt="Hoa tặng bạn">
+            </div>
+        </div>
+
+        <div class="page-with-border inner-page">
+            <span style="font-size: 60px;">💐</span>
+            <div class="text-3d">
+                <h2>Happy Women's Day!</h2>
+                <p>Chúc bạn một ngày 8/3 rạng rỡ,<br>xinh đẹp và luôn hạnh phúc!</p>
+            </div>
+            <div style="font-size: 24px;">❤️</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script>
+        const book = document.getElementById('book');
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        let isOpen = false;
+
+        function toggleBook() {
+            if (!isOpen) {
+                book.classList.add('open');
+                document.getElementById('dialog').classList.add('hidden');
+                isOpen = true;
+                audio.play().catch(() => {});
+                musicIcon.innerText = "⏸️";
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            } else {
+                book.classList.remove('open');
+                isOpen = false;
+            }
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.innerText = "⏸️";
+            } else {
+                audio.pause();
+                musicIcon.innerText = "▶️";
+            }
+        }
+    </script>
+</body>
+</html>
